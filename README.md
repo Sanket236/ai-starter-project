@@ -1,12 +1,12 @@
 # AI Starter Project
 
-A clean, standardized starter repository template for AI and machine learning projects. It provides an organized directory layout and environment setup workflow to quickly begin data analysis and model development.
+A starter repository template for AI and machine learning projects with a structured layout, dependency list, and setup script.
 
 ## Folder Structure
-- `src/` — Python scripts and source code
-- `data/` — Raw and processed datasets
-- `notebooks/` — Jupyter notebooks for exploration and experiments
-- `docs/` — Project documentation, notes, and reports
+- src/ — Source code and starter Python scripts
+- data/ — Datasets (raw and processed)
+- notebooks/ — Jupyter notebooks for experiments
+- docs/ — Project documentation and notes
 
 ## Setup Instructions
 
@@ -14,12 +14,30 @@ A clean, standardized starter repository template for AI and machine learning pr
    git clone https://github.com/Sanket236/ai-starter-project.git
    cd ai-starter-project
 
-2. Create a Python virtual environment:
-   python -m venv venv
+2. Run the setup script or set up manually:
+   - Using setup.sh (Linux / macOS / Git Bash):
+     bash setup.sh
 
-3. Activate the virtual environment:
-   - Windows (Command Prompt / PowerShell): venv\Scripts\activate
-   - Git Bash / Linux / macOS: source venv/Scripts/activate
+   - Manual setup:
+     python -m venv venv
 
-4. Install core libraries:
-   pip install numpy pandas
+     Activate the virtual environment:
+     - Windows (Command Prompt / PowerShell): venv\Scripts\activate
+     - macOS / Linux / Git Bash: source venv/bin/activate
+
+     Install dependencies:
+     pip install -r requirements.txt
+
+3. Run the starter script:
+   python src/starter.py
+
+## Contributing
+Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
+
+## Roadmap
+- Add sample data preprocessing steps in src/
+- Add exploratory analysis notebooks in notebooks/
+- Expand project notes and architecture details in docs/
+
+## License
+This project is provided under the MIT License for educational and starter template use.
