@@ -1,5 +1,13 @@
+# Python
 __pycache__/
-*.pyc
-.venv/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
 venv/
-.env
+.venv/
+
+# Data files
+data/**
+!data/.gitkeep
