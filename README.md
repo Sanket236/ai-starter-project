@@ -15,21 +15,30 @@ A starter repository template for AI and machine learning projects with a struct
    cd ai-starter-project
 
 2. Run the setup script or set up manually:
-   - Using setup.sh (Linux / macOS / Git Bash):
+- Using setup.sh (Linux / macOS / Git Bash):
      bash setup.sh
 
-   - Manual setup:
+- Manual setup:
      python -m venv venv
 
      Activate the virtual environment:
-     - Windows (Command Prompt / PowerShell): venv\Scripts\activate
-     - macOS / Linux / Git Bash: source venv/bin/activate
+- Windows (Command Prompt / PowerShell): venv\Scripts\activate
+- macOS / Linux / Git Bash: source venv/bin/activate
 
      Install dependencies:
      pip install -r requirements.txt
 
 3. Run the starter script:
    python src/starter.py
+
+## Data Ingestion
+The data ingestion script is at src/ingest_data.py and uses the UCI Wine Quality dataset:
+- Checks data/raw/winequality-red.csv first and downloads it only if not already present.
+- Caches the dataset inside data/raw/.
+- Logs the timestamp, file size in bytes, and download/cache status to logs/ingestion.log.
+
+Run it with:
+   python src/ingest_data.py
 
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
