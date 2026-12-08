@@ -5,6 +5,7 @@ A starter repository template for AI and machine learning projects with a struct
 ## Folder Structure
 - src/ — Source code and starter Python scripts
 - data/ — Datasets (raw and processed)
+- models/ — Saved preprocessing pipelines and model artifacts
 - notebooks/ — Jupyter notebooks for experiments
 - docs/ — Project documentation and notes
 
@@ -40,11 +41,21 @@ The data ingestion script is at src/ingest_data.py and uses the UCI Wine Quality
 Run it with:
    python src/ingest_data.py
 
+## Data Preprocessing Pipeline
+The reusable preprocessing pipeline is at src/preprocess.py using scikit-learn Transformers:
+- MedianImputer: Custom TransformerMixin class that imputes missing numeric values using column medians.
+- IQRClipper: Custom TransformerMixin class that clips numeric outliers using Interquartile Range (IQR) bounds.
+- Combines both transformers into a scikit-learn Pipeline object.
+- Fits the pipeline on the dataset and saves it with joblib to models/preprocessing_pipeline.joblib for later reuse.
+
+Run it with:
+   python src/preprocess.py
+
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
 
 ## Roadmap
-- Add sample data preprocessing steps in src/
+- Add model training and evaluation scripts in src/
 - Add exploratory analysis notebooks in notebooks/
 - Expand project notes and architecture details in docs/
 
