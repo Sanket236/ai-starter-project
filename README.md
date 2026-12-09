@@ -4,7 +4,7 @@ A starter repository template for AI and machine learning projects with a struct
 
 ## Folder Structure
 - src/ — Source code and starter Python scripts
-- data/ — Datasets (raw and processed)
+- data/ — Datasets (raw, processed, and selected feature outputs)
 - models/ — Saved preprocessing pipelines and model artifacts
 - notebooks/ — Jupyter notebooks for experiments
 - docs/ — Project documentation and notes
@@ -50,6 +50,14 @@ The reusable preprocessing pipeline is at src/preprocess.py using scikit-learn T
 
 Run it with:
    python src/preprocess.py
+
+## Feature Selection
+The feature selection script is at src/feature_selection.py using scikit-learn feature selection:
+- Uses SelectKBest with mutual_info_classif to score and rank features on training data.
+- Retains the top K features and exports the selected feature list to data/selected_features.csv.
+
+Run it with:
+   python src/feature_selection.py
 
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
