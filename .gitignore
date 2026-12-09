@@ -11,3 +11,4 @@ venv/
 # Data files
 data/**
 !data/.gitkeep
+!data/selected_features.csv
