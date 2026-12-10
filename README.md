@@ -6,6 +6,7 @@ A starter repository template for AI and machine learning projects with a struct
 - src/ — Source code and starter Python scripts
 - data/ — Datasets (raw, processed, and selected feature outputs)
 - models/ — Saved preprocessing pipelines and model artifacts
+- results/ — Model benchmarking outputs and evaluation reports
 - notebooks/ — Jupyter notebooks for experiments
 - docs/ — Project documentation and notes
 
@@ -59,11 +60,20 @@ The feature selection script is at src/feature_selection.py using scikit-learn f
 Run it with:
    python src/feature_selection.py
 
+## Model Benchmarking
+The model benchmarking script is at src/benchmark.py:
+- Evaluates LogisticRegression, DecisionTreeClassifier, and KNeighborsClassifier using cross-validation.
+- Records accuracy, precision, and recall in a pandas DataFrame.
+- Saves the benchmarking results to results/benchmark.csv.
+
+Run it with:
+   python src/benchmark.py
+
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
 
 ## Roadmap
-- Add model training and evaluation scripts in src/
+- Add hyperparameter tuning and final model selection scripts in src/
 - Add exploratory analysis notebooks in notebooks/
 - Expand project notes and architecture details in docs/
 
