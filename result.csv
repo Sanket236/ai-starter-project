@@ -1,0 +1,4 @@
+model,accuracy,precision,recall
+LogisticRegression,0.9831,0.9844,0.981
+DecisionTreeClassifier,0.8989,0.9036,0.9012
+KNeighborsClassifier,0.9551,0.9579,0.9524
