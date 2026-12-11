@@ -1,0 +1,8 @@
+{
+  "best_score": 0.9831,
+  "best_params": {
+    "max_depth": null,
+    "min_samples_split": 2,
+    "n_estimators": 100
+  }
+}
