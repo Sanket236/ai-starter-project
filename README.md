@@ -6,7 +6,7 @@ A starter repository template for AI and machine learning projects with a struct
 - src/ — Source code and starter Python scripts
 - data/ — Datasets (raw, processed, and selected feature outputs)
 - models/ — Saved preprocessing pipelines and model artifacts
-- results/ — Model benchmarking outputs and evaluation reports
+- results/ — Model benchmarking outputs, tuning parameters, and evaluation reports
 - notebooks/ — Jupyter notebooks for experiments
 - docs/ — Project documentation and notes
 
@@ -69,11 +69,29 @@ The model benchmarking script is at src/benchmark.py:
 Run it with:
    python src/benchmark.py
 
+## Hyperparameter Tuning
+The hyperparameter tuning pipeline is at src/tune.py:
+- Runs 5-fold cross-validation with GridSearchCV on a scaled LogisticRegression pipeline.
+- Logs the best parameters and score to results/best_params.json.
+- Saves the best estimator with joblib to models/best_model.joblib.
+
+Run it with:
+   python src/tune.py
+
+## Dense Neural Network Builder
+The reusable Keras model builder is at src/model_builder.py:
+- build_dense_model() accepts layer_sizes and activation along with configurable optimizer and loss arguments.
+- Instantiates a Keras Sequential model and appends Dense layers in a loop.
+- Compiles the network and returns the compiled keras.Model object.
+
+Run it with:
+   python src/model_builder.py
+
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
 
 ## Roadmap
-- Add hyperparameter tuning and final model selection scripts in src/
+- Add end-to-end neural network training and evaluation scripts in src/
 - Add exploratory analysis notebooks in notebooks/
 - Expand project notes and architecture details in docs/
 
