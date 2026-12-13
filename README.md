@@ -7,6 +7,7 @@ A starter repository template for AI and machine learning projects with a struct
 - data/ — Datasets (raw, processed, and selected feature outputs)
 - models/ — Saved preprocessing pipelines and model artifacts
 - results/ — Model benchmarking outputs, tuning parameters, and evaluation reports
+- logs/ — Ingestion logs and TensorBoard training logs
 - notebooks/ — Jupyter notebooks for experiments
 - docs/ — Project documentation and notes
 
@@ -87,11 +88,23 @@ The reusable Keras model builder is at src/model_builder.py:
 Run it with:
    python src/model_builder.py
 
+## CNN Training & TensorBoard Monitoring
+The CNN training script is at src/train_cnn.py:
+- Configures a Keras TensorBoard callback with log_dir under logs/fit/ to record accuracy per epoch.
+- Trains a three-layer CNN on CIFAR-10 with the callback enabled.
+- Saves the trained model to models/cnn_cifar10.h5.
+
+Run training with:
+   python src/train_cnn.py
+
+Launch TensorBoard to visualize metrics:
+   tensorboard --logdir logs/fit
+
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
 
 ## Roadmap
-- Add end-to-end neural network training and evaluation scripts in src/
+- Add model evaluation and inference scripts in src/
 - Add exploratory analysis notebooks in notebooks/
 - Expand project notes and architecture details in docs/
 
