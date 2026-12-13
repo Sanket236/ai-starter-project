@@ -10,7 +10,10 @@ BASE_LOG_DIR = Path("logs/fit")
 
 
 def build_cnn_model(input_shape=(32, 32, 3), num_classes: int = 10) -> keras.Model:
-    """Build and compile a three-layer CNN for CIFAR-10 classification."""
+    """Build and compile a three-layer CNN for CIFAR-10 image classification."""
+    if num_classes <= 1:
+        raise ValueError(f"num_classes must be greater than 1, got {num_classes}.")
+
     model = keras.Sequential(
         [
             keras.Input(shape=input_shape),
@@ -33,7 +36,7 @@ def build_cnn_model(input_shape=(32, 32, 3), num_classes: int = 10) -> keras.Mod
 
 
 def create_tensorboard_callback(base_dir: Path = BASE_LOG_DIR) -> tuple:
-    """Configure a Keras TensorBoard callback with a timestamped log_dir."""
+    """Configure a Keras TensorBoard callback with log_dir under logs/fit/."""
     run_id = datetime.now().strftime("%Y%m%d-%H%M%S")
     log_dir = base_dir / run_id
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -46,30 +49,34 @@ def create_tensorboard_callback(base_dir: Path = BASE_LOG_DIR) -> tuple:
 
 
 def train_and_save(epochs: int = 5, batch_size: int = 64) -> None:
-    """Load CIFAR-10, train the CNN with TensorBoard logging, and save the .h5 model."""
-    (x_train, y_train), (x_test, y_test) = keras.datasets.cifar10.load_data()
-    x_train = x_train.astype("float32") / 255.0
-    x_test = x_test.astype("float32") / 255.0
+    """Load CIFAR-10, fit the CNN with TensorBoard logging, and save the .h5 model."""
+    if epochs <= 0 or batch_size <= 0:
+        raise ValueError("epochs and batch_size must be positive integers.")
 
-    model = build_cnn_model(input_shape=(32, 32, 3), num_classes=10)
-    tensorboard_callback, log_dir = create_tensorboard_callback(BASE_LOG_DIR)
+    try:
+        (x_train, y_train), (x_test, y_test) = keras.datasets.cifar10.load_data()
+        x_train = x_train.astype("float32") / 255.0
+        x_test = x_test.astype("float32") / 255.0
 
-    # Fit the CNN model with TensorBoard callback enabled to log accuracy per epoch
-    model.fit(
-        x_train,
-        y_train,
-        epochs=epochs,
-        batch_size=batch_size,
-        validation_data=(x_test, y_test),
-        callbacks=[tensorboard_callback],
-    )
+        model = build_cnn_model(input_shape=(32, 32, 3), num_classes=10)
+        tensorboard_callback, log_dir = create_tensorboard_callback(BASE_LOG_DIR)
 
-    # Save the final trained model in models/cnn_cifar10.h5
-    MODEL_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    model.save(str(MODEL_OUTPUT_PATH))
+        model.fit(
+            x_train,
+            y_train,
+            epochs=epochs,
+            batch_size=batch_size,
+            validation_data=(x_test, y_test),
+            callbacks=[tensorboard_callback],
+        )
+
+        MODEL_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        model.save(str(MODEL_OUTPUT_PATH))
+    except Exception as exc:
+        raise RuntimeError(f"CNN training pipeline failed: {exc}") from exc
 
     print(f"Saved model to: {MODEL_OUTPUT_PATH}")
-    print(f"Launch TensorBoard with: tensorboard --logdir {log_dir.parent}")
+    print(f"Launch TensorBoard with: tensorboard --logdir {BASE_LOG_DIR}")
 
 
 if __name__ == "__main__":
