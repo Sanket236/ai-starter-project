@@ -1,63 +1,38 @@
-# AI Starter Project
+"""Feature selection pipeline using SelectKBest and mutual information."""
 
-A starter repository template for AI and machine learning projects with a structured layout, dependency list, and setup script.
+from pathlib import Path
+import pandas as pd
+from sklearn.datasets import load_wine
+from sklearn.feature_selection import SelectKBest, mutual_info_classif
 
-## Folder Structure
-- src/ — Source code and starter Python scripts
-- data/ — Datasets (raw and processed)
-- models/ — Saved preprocessing pipelines and model artifacts
-- notebooks/ — Jupyter notebooks for experiments
-- docs/ — Project documentation and notes
+OUTPUT_CSV = Path("data/selected_features.csv")
 
-## Setup Instructions
 
-1. Clone the repository:
-   git clone https://github.com/Sanket236/ai-starter-project.git
-   cd ai-starter-project
+def select_top_features(X: pd.DataFrame, y, k: int = 8) -> pd.DataFrame:
+    """Rank features with mutual_info_classif and return the top k columns."""
+    if X.empty:
+        raise ValueError("Input feature DataFrame is empty.")
+    if k <= 0 or k > X.shape[1]:
+        raise ValueError(f"k must be between 1 and {X.shape[1]}, got {k}.")
 
-2. Run the setup script or set up manually:
-- Using setup.sh (Linux / macOS / Git Bash):
-     bash setup.sh
+    selector = SelectKBest(score_func=mutual_info_classif, k=k)
+    selector.fit(X, y)
+    selected_cols = X.columns[selector.get_support()]
+    return X[selected_cols]
 
-- Manual setup:
-     python -m venv venv
 
-     Activate the virtual environment:
-- Windows (Command Prompt / PowerShell): venv\Scripts\activate
-- macOS / Linux / Git Bash: source venv/bin/activate
+def main() -> None:
+    """Load dataset, run feature selection, and save output to CSV."""
+    try:
+        dataset = load_wine(as_frame=True)
+        selected_df = select_top_features(dataset.data, dataset.target, k=8)
+        OUTPUT_CSV.parent.mkdir(parents=True, exist_ok=True)
+        selected_df.to_csv(OUTPUT_CSV, index=False)
+    except Exception as exc:
+        raise RuntimeError(f"Feature selection failed: {exc}") from exc
 
-     Install dependencies:
-     pip install -r requirements.txt
+    print(f"Saved {selected_df.shape[1]} selected features to {OUTPUT_CSV}")
 
-3. Run the starter script:
-   python src/starter.py
 
-## Data Ingestion
-The data ingestion script is at src/ingest_data.py and uses the UCI Wine Quality dataset:
-- Checks data/raw/winequality-red.csv first and downloads it only if not already present.
-- Caches the dataset inside data/raw/.
-- Logs the timestamp, file size in bytes, and download/cache status to logs/ingestion.log.
-
-Run it with:
-   python src/ingest_data.py
-
-## Data Preprocessing Pipeline
-The reusable preprocessing pipeline is at src/preprocess.py using scikit-learn Transformers:
-- MedianImputer: Custom TransformerMixin class that imputes missing numeric values using column medians.
-- IQRClipper: Custom TransformerMixin class that clips numeric outliers using Interquartile Range (IQR) bounds.
-- Combines both transformers into a scikit-learn Pipeline object.
-- Fits the pipeline on the dataset and saves it with joblib to models/preprocessing_pipeline.joblib for later reuse.
-
-Run it with:
-   python src/preprocess.py
-
-## Contributing
-Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
-
-## Roadmap
-- Add model training and evaluation scripts in src/
-- Add exploratory analysis notebooks in notebooks/
-- Expand project notes and architecture details in docs/
-
-## License
-This project is provided under the MIT License for educational and starter template use.
+if __name__ == "__main__":
+    main()
