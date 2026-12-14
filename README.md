@@ -6,7 +6,7 @@ A starter repository template for AI and machine learning projects with a struct
 - src/ — Source code and starter Python scripts
 - data/ — Datasets (raw, processed, and selected feature outputs)
 - models/ — Saved preprocessing pipelines and model artifacts
-- results/ — Model benchmarking outputs, tuning parameters, and evaluation reports
+- results/ — Model benchmarking outputs, tuning parameters, forecast plots, and evaluation reports
 - logs/ — Ingestion logs and TensorBoard training logs
 - notebooks/ — Jupyter notebooks for experiments
 - docs/ — Project documentation and notes
@@ -100,11 +100,21 @@ Run training with:
 Launch TensorBoard to visualize metrics:
    tensorboard --logdir logs/fit
 
+## LSTM Forecasting Pipeline
+The forecasting script is at src/forecast.py:
+- Loads the trained LSTM model from models/lstm_model.h5.
+- Generates predictions across the test horizon.
+- Writes dates and predicted values to forecasts.csv.
+- Plots actual vs predicted values with matplotlib and saves the chart to results/forecast_plot.png.
+
+Run it with:
+   python src/forecast.py
+
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
 
 ## Roadmap
-- Add model evaluation and inference scripts in src/
+- Add automated testing and CI checks for scripts in src/
 - Add exploratory analysis notebooks in notebooks/
 - Expand project notes and architecture details in docs/
 
