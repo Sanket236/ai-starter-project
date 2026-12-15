@@ -5,3 +5,4 @@ joblib
 tensorflow
 tensorboard
 matplotlib
+jinja2
