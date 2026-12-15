@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 32px auto;
+            max-width: 960px;
+            background-color: #ffffff;
+            color: #1f2937;
+            line-height: 1.5;
+        }
+        h1, h2 {
+            color: #111827;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 8px;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin: 20px 0 32px 0;
+        }
+        .metric-card {
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            background-color: #f9fafb;
+        }
+        .metric-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #6b7280;
+        }
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 6px;
+            color: #111827;
+        }
+        .curves-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .curve-card {
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .curve-card img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <p><strong>Model:</strong> {{ model_name }} | <strong>Dataset:</strong> {{ dataset_name }}</p>
+
+    <h2>Key Evaluation Metrics</h2>
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <div class="metric-label">Accuracy</div>
+            <div class="metric-value">{{ metrics.accuracy }}</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Precision</div>
+            <div class="metric-value">{{ metrics.precision }}</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Recall</div>
+            <div class="metric-value">{{ metrics.recall }}</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">F1 Score</div>
+            <div class="metric-value">{{ metrics.f1_score }}</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">ROC AUC</div>
+            <div class="metric-value">{{ metrics.roc_auc }}</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">PR AUC</div>
+            <div class="metric-value">{{ metrics.pr_auc }}</div>
+        </div>
+    </div>
+
+    <h2>Performance Curves</h2>
+    <div class="curves-grid">
+        <div class="curve-card">
+            <h3>ROC Curve</h3>
+            <img src="{{ roc_curve_src }}" alt="ROC Curve">
+        </div>
+        <div class="curve-card">
+            <h3>Precision-Recall Curve</h3>
+            <img src="{{ pr_curve_src }}" alt="Precision-Recall Curve">
+        </div>
+    </div>
+</body>
+</html>
