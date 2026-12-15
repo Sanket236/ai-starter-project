@@ -7,6 +7,7 @@ A starter repository template for AI and machine learning projects with a struct
 - data/ — Datasets (raw, processed, and selected feature outputs)
 - models/ — Saved preprocessing pipelines and model artifacts
 - results/ — Model benchmarking outputs, tuning parameters, forecast plots, and evaluation reports
+- templates/ — Jinja2 HTML templates for model evaluation reports
 - logs/ — Ingestion logs and TensorBoard training logs
 - notebooks/ — Jupyter notebooks for experiments
 - docs/ — Project documentation and notes
@@ -109,6 +110,16 @@ The forecasting script is at src/forecast.py:
 
 Run it with:
    python src/forecast.py
+
+## Model Evaluation Dashboard
+The evaluation dashboard script is at src/evaluate_dashboard.py:
+- Computes accuracy, precision, recall, F1 score, ROC AUC, and PR AUC and saves them to results/metrics.json.
+- Generates ROC and Precision-Recall curve plots at results/roc_curve.png and results/pr_curve.png.
+- Renders templates/dashboard.html using Jinja2 with embedded ROC and PR curve images to results/evaluation_dashboard.html.
+- Opens the generated HTML dashboard in the default web browser for review.
+
+Run it with:
+   python src/evaluate_dashboard.py
 
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
