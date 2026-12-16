@@ -5,7 +5,7 @@ A starter repository template for AI and machine learning projects with a struct
 ## Folder Structure
 - src/ — Source code and starter Python scripts
 - data/ — Datasets (raw, processed, and selected feature outputs)
-- models/ — Saved preprocessing pipelines and model artifacts
+- models/ — Saved preprocessing pipelines, model artifacts, and TensorFlow SavedModels
 - results/ — Model benchmarking outputs, tuning parameters, forecast plots, and evaluation reports
 - templates/ — Jinja2 HTML templates for model evaluation reports
 - logs/ — Ingestion logs and TensorBoard training logs
@@ -120,6 +120,16 @@ The evaluation dashboard script is at src/evaluate_dashboard.py:
 
 Run it with:
    python src/evaluate_dashboard.py
+
+## Transfer Learning & SavedModel Serving
+The transfer learning and deployment export script is at src/transfer_learning_export.py:
+- Loads a pretrained MobileNetV2 network and sets the unfrozen top layers to trainable.
+- Fine-tunes the model for a few epochs using Adam with a low learning rate (1e-5).
+- Packages the fine-tuned model into a TensorFlow SavedModel at models/saved_model/ using tf.saved_model.save().
+- Reloads the SavedModel with tf.saved_model.load() and runs inference on a test image to verify serving readiness.
+
+Run it with:
+   python src/transfer_learning_export.py
 
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
