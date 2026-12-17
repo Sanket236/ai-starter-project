@@ -6,3 +6,5 @@ tensorflow
 tensorboard
 matplotlib
 jinja2
+boto3
+Pillow
