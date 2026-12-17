@@ -131,6 +131,16 @@ The transfer learning and deployment export script is at src/transfer_learning_e
 Run it with:
    python src/transfer_learning_export.py
 
+## Cloud Endpoint Inference Client (AWS SageMaker)
+The cloud inference client script is at src/sagemaker_client.py:
+- Configures a boto3 sagemaker-runtime client using AWS_REGION and an optional IAM role (SAGEMAKER_ROLE_ARN via STS).
+- Reads and preprocesses an input image with Pillow and NumPy into shape (1, 96, 96, 3) normalized to [0, 1].
+- Calls invoke_endpoint with the JSON-serialized image payload.
+- Parses the prediction response and displays the top-3 predicted classes and probabilities.
+
+Set your environment variables (see .env.example) and run it with:
+   python src/sagemaker_client.py
+
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
 
