@@ -141,6 +141,17 @@ The cloud inference client script is at src/sagemaker_client.py:
 Set your environment variables (see .env.example) and run it with:
    python src/sagemaker_client.py
 
+## Model Monitoring & Data Drift Alert (AWS Lambda)
+The scheduled drift monitoring Lambda script is at src/drift_monitor_lambda.py (deployment template at template.yaml):
+- Loads baseline and recent batch prediction logs (CSV, JSON, or JSONL) from Amazon S3.
+- Computes the two-sample Kolmogorov-Smirnov (KS) statistical distance across common numeric feature distributions using scipy.stats.ks_2samp.
+- Publishes a structured JSON alert to Amazon SNS if any feature's KS distance exceeds DRIFT_THRESHOLD.
+- Configures a daily CloudWatch Events / EventBridge schedule trigger (rate(1 day)) in template.yaml for automated deployment.
+
+Deploy with AWS SAM:
+   sam build
+   sam deploy --guided
+
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
 
