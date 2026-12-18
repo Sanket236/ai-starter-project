@@ -8,3 +8,4 @@ matplotlib
 jinja2
 boto3
 Pillow
+scipy
