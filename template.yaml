@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Scheduled AWS Lambda function for daily batch prediction drift monitoring.
+
+Parameters:
+  LogBucketName:
+    Type: String
+    Default: my-ml-monitoring-bucket
+  BaselineKey:
+    Type: String
+    Default: monitoring/baseline_predictions.csv
+  CurrentKey:
+    Type: String
+    Default: monitoring/recent_predictions.csv
+  DriftThreshold:
+    Type: String
+    Default: "0.2"
+  AlertTopicArn:
+    Type: String
+    Default: arn:aws:sns:us-east-1:123456789012:model-drift-alerts
+
+Resources:
+  DriftMonitorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: ai-starter-drift-monitor
+      CodeUri: .
+      Handler: src.drift_monitor_lambda.lambda_handler
+      Runtime: python3.11
+      Timeout: 60
+      MemorySize: 256
+      Environment:
+        Variables:
+          LOG_BUCKET: !Ref LogBucketName
+          BASELINE_S3_KEY: !Ref BaselineKey
+          CURRENT_S3_KEY: !Ref CurrentKey
+          DRIFT_THRESHOLD: !Ref DriftThreshold
+          SNS_TOPIC_ARN: !Ref AlertTopicArn
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref LogBucketName
+        - SNSPublishMessagePolicy:
+            TopicName: !Select [5, !Split [":", !Ref AlertTopicArn]]
+      Events:
+        DailyDriftCheck:
+          Type: Schedule
+          Properties:
+            Name: DailyModelDriftCheck
+            Description: Trigger model drift evaluation once per day.
+            Schedule: rate(1 day)
+            Enabled: true
