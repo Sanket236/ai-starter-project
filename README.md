@@ -152,6 +152,19 @@ Deploy with AWS SAM:
    sam build
    sam deploy --guided
 
+## Sentiment Analysis Flask API
+The NLP training and API serving scripts are at src/train_sentiment.py and src/sentiment_api.py:
+- Trains a TF-IDF vectorizer and LinearSVC sentiment classifier and saves them to models/tfidf_vectorizer.joblib and models/sentiment_model.joblib.
+- Creates a Flask API with POST /predict and GET /health endpoints, loading both artifacts once at startup.
+- Preprocesses incoming raw text (lowercasing, URL removal, symbol cleanup) and runs sentiment prediction.
+- Converts LinearSVC decision_function margins into a confidence score (sigmoid for binary, softmax for multiclass) and returns JSON with label and confidence.
+
+Train the artifacts (optional — the API also initializes starter artifacts if missing):
+   python src/train_sentiment.py
+
+Start the API:
+   python src/sentiment_api.py
+
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
 
