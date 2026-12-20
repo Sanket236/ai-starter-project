@@ -5,7 +5,7 @@ A starter repository template for AI and machine learning projects with a struct
 ## Folder Structure
 - src/ — Source code and starter Python scripts
 - data/ — Datasets (raw, processed, and selected feature outputs)
-- models/ — Saved preprocessing pipelines, model artifacts, and TensorFlow SavedModels
+- models/ — Saved preprocessing pipelines, model artifacts, TensorFlow SavedModels, and ONNX exports
 - results/ — Model benchmarking outputs, tuning parameters, forecast plots, and evaluation reports
 - templates/ — Jinja2 HTML templates for model evaluation reports
 - logs/ — Ingestion logs and TensorBoard training logs
@@ -164,6 +164,16 @@ Train the artifacts (optional — the API also initializes starter artifacts if 
 
 Start the API:
    python src/sentiment_api.py
+
+## Transformer ONNX Export & Optimization
+The ONNX export and validation script is at src/export_onnx.py:
+- Loads the fine-tuned sequence classification model and tokenizer from models/bert_news_ft (configurable via BERT_MODEL_DIR, with Hugging Face fallback).
+- Wraps the classifier to output raw logits and exports it using torch.onnx.export with dummy input_ids and attention_mask tensors and dynamic batch/sequence axes.
+- Saves the exported artifact to models/bert_news.onnx.
+- Checks ONNX graph validity with onnx.checker.check_model and verifies numerical parity via an onnxruntime CPU inference pass against PyTorch.
+
+Run it with:
+   python src/export_onnx.py
 
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
