@@ -5,7 +5,7 @@ A starter repository template for AI and machine learning projects with a struct
 ## Folder Structure
 - src/ — Source code and starter Python scripts
 - data/ — Datasets (raw, processed, and selected feature outputs)
-- models/ — Saved preprocessing pipelines, model artifacts, TensorFlow SavedModels, and ONNX exports
+- models/ — Saved preprocessing pipelines, model artifacts, TensorFlow SavedModels, ONNX exports, and Q-tables
 - results/ — Model benchmarking outputs, tuning parameters, forecast plots, and evaluation reports
 - templates/ — Jinja2 HTML templates for model evaluation reports
 - logs/ — Ingestion logs and TensorBoard training logs
@@ -174,6 +174,16 @@ The ONNX export and validation script is at src/export_onnx.py:
 
 Run it with:
    python src/export_onnx.py
+
+## Reinforcement Learning Policy Visualization
+The Q-learning training and policy visualization script is at src/visualize_policy.py:
+- Trains a tabular Q-learning agent on a 4x4 GridWorld (with start, goal, and obstacle cells) and saves the learned Q-table to models/q_table.npy (reuses it automatically if already present).
+- Extracts the argmax action for each state and maps action indices to directional arrow symbols (↑, →, ↓, ←).
+- Plots the grid and draws policy arrows using matplotlib's annotate().
+- Exports the visualization to policy.png in the repository root.
+
+Run it with:
+   python src/visualize_policy.py
 
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
