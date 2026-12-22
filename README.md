@@ -5,7 +5,7 @@ A starter repository template for AI and machine learning projects with a struct
 ## Folder Structure
 - src/ — Source code and starter Python scripts
 - data/ — Datasets (raw, processed, and selected feature outputs)
-- models/ — Saved preprocessing pipelines, model artifacts, TensorFlow SavedModels, ONNX exports, and Q-tables
+- models/ — Saved preprocessing pipelines, model artifacts, TensorFlow SavedModels, ONNX exports, Q-tables, and TFLite models
 - results/ — Model benchmarking outputs, tuning parameters, forecast plots, and evaluation reports
 - templates/ — Jinja2 HTML templates for model evaluation reports
 - logs/ — Ingestion logs and TensorBoard training logs
@@ -184,6 +184,17 @@ The Q-learning training and policy visualization script is at src/visualize_poli
 
 Run it with:
    python src/visualize_policy.py
+
+## Edge AI & TFLite Inference
+The TensorFlow Lite inference and quantization scripts are at src/tflite_inference.py and src/convert_to_tflite.py:
+- Converts the fine-tuned SavedModel at models/saved_model/ into a quantized models/model.tflite artifact using tf.lite.Optimize.DEFAULT.
+- Instantiates the TFLite Interpreter (supports ai-edge-litert, tflite-runtime, or tensorflow.lite) with the .tflite model file.
+- Allocates tensors, preprocesses an input RGB image (handling both float32 and quantized uint8/int8 inputs), and sets the input tensor.
+- Invokes the interpreter, dequantizes or applies softmax to output scores, and prints the top-3 predicted classes with probabilities.
+
+Convert and run inference:
+   python src/convert_to_tflite.py
+   python src/tflite_inference.py --model models/model.tflite --image data/sample_image.jpg
 
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
