@@ -14,3 +14,4 @@ torch
 transformers
 onnx
 onnxruntime
+shap
