@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHAP Model Explainability Report</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      padding: 28px 32px;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.65rem;
+      color: #111827;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 10px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 28px;
+      color: #1f2937;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .meta-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .meta-label {
+      font-size: 0.78rem;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .meta-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #111827;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+    .plot-box {
+      text-align: center;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      background: #ffffff;
+    }
+    .plot-box img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul.insights {
+      padding-left: 20px;
+      margin: 10px 0 0;
+    }
+    ul.insights li {
+      margin-bottom: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #f3f4f6;
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+    .footer {
+      margin-top: 26px;
+      font-size: 0.82rem;
+      color: #6b7280;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SHAP Feature Importance Summary Report</h1>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="meta-label">Model Source</div>
+        <div class="meta-value">{{ model_source }}</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Dataset Source</div>
+        <div class="meta-value">{{ dataset_source }}</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Test Subset Size</div>
+        <div class="meta-value">{{ sample_count }} rows</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Features Analyzed</div>
+        <div class="meta-value">{{ feature_count }} features</div>
+      </div>
+    </div>
+
+    <h2>SHAP Summary Plot (Bar)</h2>
+    <div class="plot-box">
+      <img src="data:image/png;base64,{{ plot_base64 }}" alt="SHAP Summary Bar Plot" />
+    </div>
+
+    <h2>Key Insights</h2>
+    <ul class="insights">
+      {% for insight in summary_bullets %}
+      <li>{{ insight }}</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Top Influential Features</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Feature</th>
+          <th>Mean |SHAP| Value</th>
+          <th>Share of Total Impact</th>
+          <th>Effect Direction</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in feature_rows %}
+        <tr>
+          <td>{{ row.rank }}</td>
+          <td>{{ row.feature }}</td>
+          <td>{{ "%.4f"|format(row.mean_abs_shap) }}</td>
+          <td>{{ "%.1f"|format(row.share_pct) }}%</td>
+          <td>{{ row.direction }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="footer">Generated on {{ generated_at }}</div>
+  </div>
+</body>
+</html>
