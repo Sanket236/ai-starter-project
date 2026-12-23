@@ -196,6 +196,16 @@ Convert and run inference:
    python src/convert_to_tflite.py
    python src/tflite_inference.py --model models/model.tflite --image data/sample_image.jpg
 
+## SHAP Explainability Summary Report
+The SHAP model explainability and reporting script is at src/shap_report.py (template at templates/shap_report.html):
+- Creates a shap.Explainer for the trained model (loads models/best_model.joblib with data/raw/winequality-red.csv, falling back cleanly if absent).
+- Calculates SHAP values across a sampled test subset.
+- Plots global feature importance using shap.summary_plot(..., plot_type="bar") and saves it to results/shap_summary_bar.png.
+- Embeds the plot (base64-encoded), key insights, and a ranked feature attribution table into templates/shap_report.html, saving the report to results/shap_report.html.
+
+Run it with:
+   python src/shap_report.py
+
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
 
