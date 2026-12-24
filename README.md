@@ -4,6 +4,8 @@ A starter repository template for AI and machine learning projects with a struct
 
 ## Folder Structure
 - src/ — Source code and starter Python scripts
+- dags/ — Apache Airflow DAG definitions for automated ML pipelines
+- scripts/ — Shell helper scripts for artifact packaging and cloud uploads
 - data/ — Datasets (raw, processed, and selected feature outputs)
 - models/ — Saved preprocessing pipelines, model artifacts, TensorFlow SavedModels, ONNX exports, Q-tables, and TFLite models
 - results/ — Model benchmarking outputs, tuning parameters, forecast plots, and evaluation reports
@@ -205,6 +207,19 @@ The SHAP model explainability and reporting script is at src/shap_report.py (tem
 
 Run it with:
    python src/shap_report.py
+
+## Automated Model Deployment Pipeline (Apache Airflow)
+The Airflow deployment DAG and S3 upload script are at dags/ml_pipeline_dag.py and scripts/upload_model_to_s3.sh:
+- Runs model training (python src/tune.py) via a BashOperator before any deployment step.
+- Uses a BashOperator to execute scripts/upload_model_to_s3.sh, packaging models/best_model.joblib into model.tar.gz and pushing it to Amazon S3.
+- Uses a PythonOperator with boto3 to create a versioned SageMaker model and endpoint configuration, then create or update the SageMaker endpoint.
+- Sets explicit dependencies (train_model >> upload_model_to_s3 >> deploy_sagemaker_endpoint) and supports DRY_RUN=true for safe local validation.
+
+Test locally with Airflow:
+   export AIRFLOW__CORE__DAGS_FOLDER="$(pwd)/dags"
+   export DRY_RUN=true
+   airflow tasks test ml_model_deployment_dag upload_model_to_s3 2026-12-24
+   airflow tasks test ml_model_deployment_dag deploy_sagemaker_endpoint 2026-12-24
 
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
