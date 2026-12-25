@@ -10,7 +10,7 @@ A starter repository template for AI and machine learning projects with a struct
 - models/ — Saved preprocessing pipelines, model artifacts, TensorFlow SavedModels, ONNX exports, Q-tables, and TFLite models
 - results/ — Model benchmarking outputs, tuning parameters, forecast plots, and evaluation reports
 - templates/ — Jinja2 HTML templates for model evaluation reports
-- logs/ — Ingestion logs and TensorBoard training logs
+- logs/ — Ingestion logs and TensorBoard training logs (including distributed per-replica logs)
 - notebooks/ — Jupyter notebooks for experiments
 - docs/ — Project documentation and notes
 
@@ -220,6 +220,20 @@ Test locally with Airflow:
    export DRY_RUN=true
    airflow tasks test ml_model_deployment_dag upload_model_to_s3 2026-12-24
    airflow tasks test ml_model_deployment_dag deploy_sagemaker_endpoint 2026-12-24
+
+## Distributed Training & Per-Replica TensorBoard Logging
+The distributed TensorFlow training script is at src/distributed_tensorboard.py:
+- Uses tf.distribute.MirroredStrategy across all visible GPUs (or optional --devices list) with single-device fallback.
+- Wraps model creation and compilation inside a with strategy.scope(): block.
+- Configures a separate keras.callbacks.TensorBoard callback with a unique log_dir per replica under logs/distributed/<run_id>/replica_<id>/.
+- Shards synthetic train/validation datasets using AutoShardPolicy.DATA and scales the global batch size by strategy.num_replicas_in_sync.
+- Verifies non-empty TensorBoard event files (*tfevents*) inside every replica directory after training.
+
+Run training:
+   python src/distributed_tensorboard.py --epochs 3
+
+View merged logs in TensorBoard:
+   tensorboard --logdir logs/distributed/<run_id>
 
 ## Contributing
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
