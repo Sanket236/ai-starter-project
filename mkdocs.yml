@@ -1,0 +1,26 @@
+site_name: AI Starter Project & Portfolio
+site_description: Documentation and project portfolio for Sanket236/ai-starter-project
+site_url: https://sanket236.github.io/ai-starter-project/
+repo_url: https://github.com/Sanket236/ai-starter-project
+repo_name: Sanket236/ai-starter-project
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: indigo
+    accent: teal
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+
+markdown_extensions:
+  - tables
+  - fenced_code
+
+nav:
+  - Home: index.md
+  - ML & MLOps Pipeline: ml-pipeline.md
+  - Projects & Live Demos: projects.md
+  - About: about.md
